@@ -1,0 +1,9 @@
+services:
+  simpe-web-ports:
+    image: devopsdockeruh/simple-web-service:alpine
+    volumes:
+      - ./log.txt:/usr/src/app/text.log
+    ports:
+      - 8080:8080
+    command: server
+    container_name: simple-web-ports
