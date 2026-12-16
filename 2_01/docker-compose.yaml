@@ -1,6 +1,6 @@
 services:
   simpe-web:
-    image: devopsdockeruh/simple-web-service
+    image: devopsdockeruh/simple-web-service:alpine
     volumes:
       - ./log.txt:/usr/src/app/text.log
     container_name: simple-web
