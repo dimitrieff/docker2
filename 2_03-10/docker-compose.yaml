@@ -2,13 +2,18 @@ services:
   backend:
     image: dimitrieff/backend
     environment:
+      - REDIS_HOST=redis
       - REQUEST_ORIGIN=http://localhost:5001
     ports:
       - 8080:8080
     container_name: backend
+    restart: unless-stopped
   frontend:
     image: dimitrieff/frontend
     ports:
       - 5001:5001
     container_name: frontend
+  redis:
+    image: redis:latest
+    container_name: redis
 
