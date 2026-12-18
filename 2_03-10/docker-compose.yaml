@@ -1,9 +1,20 @@
 services:
+  db:
+    image: postgres:18
+    restart: unless-stopped
+    environment:
+      POSTGRES_PASSWORD: postgres
+    container_name: postgre
+
   backend:
     image: dimitrieff/backend
     environment:
       - REDIS_HOST=redis
       - REQUEST_ORIGIN=http://localhost:5001
+      - POSTGRES_HOST=db
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DATABASE=postgres
     ports:
       - 8080:8080
     container_name: backend
@@ -16,4 +27,3 @@ services:
   redis:
     image: redis:latest
     container_name: redis
-
