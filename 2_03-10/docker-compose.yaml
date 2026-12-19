@@ -22,7 +22,7 @@ services:
     container_name: backend
     restart: unless-stopped
   frontend:
-    image: frontend1
+    image: dimitrieff/frontend
 #    ports:
 #      - 5001:5001
     container_name: frontend
